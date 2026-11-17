@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  jwt:
+    keystore:
+      location: ${JWT_KEYSTORE_LOCATION:jwt-keystore.jks}
+      password: ${JWT_KEYSTORE_PASSWORD:}
+      alias: ${JWT_KEYSTORE_ALIAS:}
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+
+        - id: property-service
+          uri: lb://property-service
+          predicates:
+            - Path=/api/v1/properties/**
+
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/bookings/**
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/v1/payments/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}

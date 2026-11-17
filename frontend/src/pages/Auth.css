@@ -1,0 +1,216 @@
+.eazy-auth-page {
+  min-height: 100vh;
+  background: var(--eazy-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: var(--font-body);
+}
+
+.eazy-auth-row {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  border-radius: var(--eazy-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--eazy-shadow-lg);
+  background: var(--eazy-white);
+}
+
+.eazy-auth-form-col {
+  flex: 1;
+  padding: 48px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eazy-auth-form-inner {
+  width: 100%;
+  max-width: 360px;
+}
+
+.eazy-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--eazy-heading);
+  margin-bottom: 28px;
+}
+
+.eazy-auth-brand .brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--eazy-blue);
+  color: var(--eazy-white);
+}
+
+.eazy-auth-brand .brand-accent {
+  color: var(--eazy-blue);
+}
+
+.eazy-auth-heading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--eazy-heading);
+  margin-bottom: 4px;
+}
+
+.eazy-auth-subheading {
+  color: var(--eazy-text-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.eazy-auth-form-inner .form-control {
+  border-color: var(--eazy-mist);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.eazy-auth-form-inner .form-control:focus {
+  border-color: var(--eazy-blue);
+  box-shadow: 0 0 0 3px rgba(63, 114, 175, 0.15);
+}
+
+.eazy-auth-form-inner .btn-primary {
+  border-radius: 10px;
+  padding: 11px 0;
+  font-weight: 600;
+}
+
+.eazy-auth-side-col {
+  flex: 1;
+  background: linear-gradient(160deg, var(--eazy-navy) 0%, var(--eazy-blue) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 32px;
+}
+
+.eazy-auth-side-col img {
+  border-radius: var(--eazy-radius-md);
+}
+
+@media (max-width: 900px) {
+  .eazy-auth-side-col {
+    display: none;
+  }
+}
+
+/* ---------- ROLE SELECTION CARDS ---------- */
+.eazy-role-group {
+  display: flex;
+  gap: 10px;
+}
+
+.eazy-role-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--eazy-mist);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.eazy-role-card:hover {
+  transform: translateY(-2px);
+}
+
+.eazy-role-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eazy-role-card .eazy-role-icon {
+  color: var(--eazy-blue);
+  flex-shrink: 0;
+}
+
+.eazy-role-card.is-selected {
+  border-color: var(--eazy-blue);
+  background: rgba(63, 114, 175, 0.08);
+}
+
+.eazy-role-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--eazy-heading);
+}
+
+.eazy-role-subtitle {
+  font-size: 11.5px;
+  color: var(--eazy-text-muted);
+}
+
+/* ---------- PASSWORD TOGGLE ---------- */
+.eazy-password-field {
+  position: relative;
+}
+
+.eazy-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  background: none;
+  border: none;
+  color: var(--eazy-text-muted);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.eazy-password-toggle:hover {
+  color: var(--eazy-blue);
+}
+
+/* ---------- REMEMBER ME / FORGOT PASSWORD ---------- */
+.eazy-remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eazy-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--eazy-text-muted);
+  cursor: pointer;
+}
+
+.eazy-forgot-link {
+  background: none;
+  border: none;
+  color: var(--eazy-blue);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.eazy-forgot-link:hover {
+  text-decoration: underline;
+}
+
+.eazy-forgot-note {
+  font-size: 12.5px;
+  color: var(--eazy-text-muted);
+  background: var(--eazy-cream);
+  border: 1px solid var(--eazy-mist);
+  border-radius: 8px;
+  padding: 8px 12px;
+}

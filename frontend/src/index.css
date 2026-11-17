@@ -1,0 +1,151 @@
+:root {
+  /* ---- EazyPG design tokens ---- */
+  --eazy-cream: #F9F7F7;   /* page background */
+  --eazy-mist: #DBE2EF;    /* soft surfaces / chips / borders */
+  --eazy-blue: #3F72AF;    /* primary action color */
+  --eazy-blue-dark: #335f92;
+  --eazy-navy: #112D4E;    /* headings / header / footer */
+  --eazy-heading: #112D4E; /* text color for headings/labels on light surfaces */
+  --eazy-white: #FFFFFF;
+
+  --eazy-text: #16263A;
+  --eazy-text-muted: #5B6B7F;
+
+  --eazy-radius-sm: 10px;
+  --eazy-radius-md: 16px;
+  --eazy-radius-lg: 24px;
+
+  --eazy-shadow-sm: 0 2px 8px rgba(17, 45, 78, 0.08);
+  --eazy-shadow-md: 0 10px 30px rgba(17, 45, 78, 0.12);
+  --eazy-shadow-lg: 0 20px 45px rgba(17, 45, 78, 0.18);
+
+  --font-display: "Poppins", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--eazy-cream);
+  color: var(--eazy-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--eazy-heading);
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Reusable primary button, used to override Bootstrap's btn-primary look */
+.btn-primary {
+  background-color: var(--eazy-blue) !important;
+  border-color: var(--eazy-blue) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--eazy-blue-dark) !important;
+  border-color: var(--eazy-blue-dark) !important;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--eazy-heading);
+  --bs-btn-border-color: var(--eazy-mist);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ---------- DARK MODE ---------- */
+[data-theme="dark"] {
+  --eazy-cream: #0F1B2D;
+  --eazy-mist: #1C2C42;
+  --eazy-blue: #5C8FCB;
+  --eazy-blue-dark: #4877AD;
+  --eazy-navy: #060E1A;
+  --eazy-heading: #EAF1FB;
+  --eazy-white: #14213A;
+
+  --eazy-text: #E7ECF3;
+  --eazy-text-muted: #93A2B8;
+
+  --eazy-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --eazy-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --eazy-shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] body {
+  background: var(--eazy-cream);
+}
+
+[data-theme="dark"] .form-control {
+  background-color: var(--eazy-white);
+  color: var(--eazy-text);
+  border-color: var(--eazy-mist);
+}
+[data-theme="dark"] .form-control::placeholder {
+  color: var(--eazy-text-muted);
+}
+[data-theme="dark"] .form-control:focus {
+  background-color: var(--eazy-white);
+  color: var(--eazy-text);
+}
+
+body, .eazy-page, .eazy-auth-page {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Make Bootstrap's own components (cards, dropdowns, labels, alerts, etc.)
+   follow dark mode too, since they read from Bootstrap's own --bs-* variables
+   rather than ours. Setting data-bs-theme="dark" (done in useTheme.js) also
+   activates Bootstrap's built-in dark component styles; this block just makes
+   the colors match our palette instead of Bootstrap's defaults. */
+[data-bs-theme="dark"] {
+  --bs-body-color: var(--eazy-text);
+  --bs-body-bg: var(--eazy-cream);
+  --bs-border-color: var(--eazy-mist);
+  --bs-secondary-color: var(--eazy-text-muted);
+  --bs-tertiary-bg: var(--eazy-mist);
+  --bs-card-bg: var(--eazy-white);
+  --bs-card-color: var(--eazy-text);
+  --bs-emphasis-color: var(--eazy-white);
+  --bs-link-color: var(--eazy-blue);
+  --bs-link-hover-color: var(--eazy-blue-dark);
+  --bs-heading-color: var(--eazy-text);
+}
+
+/* Belt-and-braces: force readable text color on plain elements that don't
+   carry an explicit Bootstrap color class, in case a page's own inline
+   styles or dead utility classNames (leftover Tailwind-style names with no
+   Tailwind installed) would otherwise leave default black text. */
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] label,
+[data-theme="dark"] li,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4 {
+  color: var(--eazy-text);
+}
+
+/* ---------- SHARED ANIMATIONS ---------- */
+@keyframes eazyFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eazy-page,
+.eazy-auth-row {
+  animation: eazyFadeIn 0.35s ease both;
+}

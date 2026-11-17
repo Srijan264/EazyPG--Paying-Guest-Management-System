@@ -1,0 +1,1 @@
+# EazyPG Frontend\n\nReact application for the EazyPG platform. See the [root README](../README.md) for full setup, configuration and run instructions.\n
